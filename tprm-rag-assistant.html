@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TPRM Questionnaire Assistant · Nikhil Kubsad</title>
+<title>TPRM RAG Assistant · Nikhil Kubsad</title>
 <meta name="description" content="Drafts answers to customer security questionnaires from a bank's own policies, says where each answer came from, and sends anything doubtful to a person.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="TPRM Questionnaire Assistant · Nikhil Kubsad">
+<meta property="og:title" content="TPRM RAG Assistant · Nikhil Kubsad">
 <meta property="og:description" content="Drafts answers to customer security questionnaires from a bank's own policies, says where each answer came from, and sends anything doubtful to a person.">
-<meta property="og:url" content="https://www.nikhilckubsad.com/tprm-questionnaire-assistant.html">
+<meta property="og:url" content="https://www.nikhilckubsad.com/tprm-rag-assistant.html">
 <meta property="og:image" content="https://www.nikhilckubsad.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Nikhil Kubsad">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TPRM Questionnaire Assistant · Nikhil Kubsad">
+<meta name="twitter:title" content="TPRM RAG Assistant · Nikhil Kubsad">
 <meta name="twitter:description" content="Drafts answers to customer security questionnaires from a bank's own policies, says where each answer came from, and sends anything doubtful to a person.">
 <meta name="twitter:image" content="https://www.nikhilckubsad.com/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -37,10 +37,10 @@
 
   <main class="article">
     <a class="back-link" href="my-agents.html">&larr; My Agents</a>
-    <h1>TPRM Questionnaire Assistant</h1>
+    <h1>TPRM RAG Assistant</h1>
     <p class="article-meta"><b>Nikhil Kubsad</b> &nbsp;&middot;&nbsp; November 2026</p>
 
-    <p class="lede">A tool that drafts answers to customer security questionnaires from a bank's own policies. Every answer says which policy section it came from, and anything a person should check is flagged before it goes anywhere.</p>
+    <p class="lede">A tool that drafts answers to customer security questionnaires from a bank's own policies. It uses RAG (retrieval-augmented generation), which means it first looks up the relevant policy text, then has the AI answer only from that. Every answer says which policy section it came from, and anything a person should check is flagged.</p>
 
     <p><b>Built with:</b> Python &middot; a free AI model running on my own laptop (Ollama, qwen2.5:7b) &middot; Excel in, Excel out &middot; costs nothing to run</p>
     <p><b>Policies:</b> 15 information security and IT policies written for ACME Bank, a made-up US bank, referencing ISO 27001, NIST CSF and PCI DSS</p>
