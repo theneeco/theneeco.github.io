@@ -181,6 +181,14 @@ const CONTENT = {
       link: "tprm-assessment-tracker.html"
     },
     {
+      title: "TPRM Questionnaire Assistant",
+      body: "Drafts answers to customer security questionnaires from a bank's own policies, using a free AI model on my laptop. Every answer points to its policy section, and code sends anything doubtful to a person. Checking every answer by hand found the AI reading rules for the bank's suppliers as promises to its customers, so that check now lives in code.",
+      proves: "Using AI to draft GRC answers, with checks in code and a person signing off.",
+      status: "live",
+      due: null,
+      link: "tprm-questionnaire-assistant.html"
+    },
+    {
       title: "CPS 230 and CPS 234 assurance review: Southern Cross Super",
       body: "A full review pack for a fictional super fund: operations register, service provider register, a control map with deliberate deficiencies, and a Board paper.",
       proves: "APRA prudential standards in an assurance setting.",

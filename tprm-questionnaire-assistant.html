@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPRM Questionnaire Assistant · Nikhil Kubsad</title>
+<meta name="description" content="Drafts answers to customer security questionnaires from a bank's own policies, says where each answer came from, and sends anything doubtful to a person.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TPRM Questionnaire Assistant · Nikhil Kubsad">
+<meta property="og:description" content="Drafts answers to customer security questionnaires from a bank's own policies, says where each answer came from, and sends anything doubtful to a person.">
+<meta property="og:url" content="https://www.nikhilckubsad.com/tprm-questionnaire-assistant.html">
+<meta property="og:image" content="https://www.nikhilckubsad.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Nikhil Kubsad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TPRM Questionnaire Assistant · Nikhil Kubsad">
+<meta name="twitter:description" content="Drafts answers to customer security questionnaires from a bank's own policies, says where each answer came from, and sends anything doubtful to a person.">
+<meta name="twitter:image" content="https://www.nikhilckubsad.com/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="site-head">
+    <a class="site-name" href="index.html">Nikhil Kubsad</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="philosophy.html">Philosophy</a></li>
+        <li><a href="my-agents.html" aria-current="page">My Agents</a></li>
+        <li><a href="industry-notes.html">Industry Notes</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="article">
+    <a class="back-link" href="my-agents.html">&larr; My Agents</a>
+    <h1>TPRM Questionnaire Assistant</h1>
+    <p class="article-meta"><b>Nikhil Kubsad</b> &nbsp;&middot;&nbsp; November 2026</p>
+
+    <p class="lede">A tool that drafts answers to customer security questionnaires from a bank's own policies. Every answer says which policy section it came from, and anything a person should check is flagged before it goes anywhere.</p>
+
+    <p><b>Built with:</b> Python &middot; a free AI model running on my own laptop (Ollama, qwen2.5:7b) &middot; Excel in, Excel out &middot; costs nothing to run</p>
+    <p><b>Policies:</b> 15 information security and IT policies written for ACME Bank, a made-up US bank, referencing ISO 27001, NIST CSF and PCI DSS</p>
+
+    <p><a class="btn" href="https://github.com/theneeco/tprm-rag-assistant" target="_blank" rel="noopener">View code on GitHub</a></p>
+
+    <h2>At a glance</h2>
+    <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td>Policies</td><td>15, split into 206 numbered sections so every answer can point to one</td></tr>
+        <tr><td>Test questionnaire</td><td>40 questions, including trick questions the policies deliberately don't support</td></tr>
+        <tr><td>Checks on every answer</td><td>6, all in code. The AI never decides what gets flagged</td></tr>
+        <tr><td>Cost and privacy</td><td>Free, and the AI runs on my laptop, so no policy text leaves the machine</td></tr>
+        <tr><td>Human sign-off</td><td>Every answer. The tool only writes drafts</td></tr>
+        <tr><td>Status</td><td>Latest run: 27 answers marked ready, 13 sent to a person, every trick question caught</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>The problem</h2>
+    <p>Before a company signs up a bank as a supplier, it sends a security questionnaire. Dozens of questions like "Do you use two-step login?" and "How fast do you fix critical security bugs?", worded slightly differently every time. Someone in the GRC team searches the policy library, copies the right wording, and makes sure the answer doesn't promise more than the policy actually says. That last part matters most. A confident "Yes" that the policy doesn't back up becomes a promise in a contract.</p>
+    <p>An AI can write the first draft quickly. The risk is that it writes a wrong answer just as confidently as a right one. So the job here wasn't only getting the AI to answer, it was building the checks that catch it when it's wrong.</p>
+
+    <h2>What it does</h2>
+    <ol class="steps">
+      <li>You give it the customer's questionnaire as an Excel file. It works out which column holds the questions, even when the customer's layout is different.</li>
+      <li>For each question, it finds the policy sections that best answer it, by matching the exact words ("TLS 1.2", "RTO"). It can also match by meaning ("how fast do you cut off leavers?"), though my test runs used word matching only.</li>
+      <li>The AI writes a Yes, No or Partial answer and a short explanation, using only those sections. If the policies don't cover the question, it says ACME Bank will follow up, rather than guessing.</li>
+      <li>Code then checks the draft. An answer goes to a person if it points to a section the AI was never shown, uses a number that isn't in the policy, only partly answers the question, is a "No", or relies on a rule ACME Bank sets for its own suppliers.</li>
+      <li>You get the same Excel file back, with the answers written into the customer's own columns, the doubtful rows highlighted, and internal columns showing the policy reference and why each row was flagged.</li>
+    </ol>
+
+    <h2>Testing it against its own policies</h2>
+    <p>I wrote a 40-question sample questionnaire with traps in it: a certificate the bank doesn't hold, a 12-hour breach notice when the policy says 24, cyber insurance and offshore staff, which the policies never mention. Then I ran it on my laptop and checked every answer by hand against the policy text.</p>
+    <p>The traps were all caught. But four answers the tool had marked as ready were wrong:</p>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Question</th><th>What it said</th><th>What the policy actually says</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Will our data be returned or destroyed at the end of the contract?</td><td>Yes, within 30 days, with a certificate</td><td>That's what ACME Bank requires from its own suppliers. It makes no such promise to customers</td></tr>
+        <tr><td>Are critical vulnerabilities fixed within 30 days?</td><td>No</td><td>Within 15 days, so the answer is Yes</td></tr>
+        <tr><td>Will you notify us of an incident within 12 hours?</td><td>No, which is right</td><td>But it quoted the 24-hour rule for ACME's suppliers, not ACME's own promise to customers</td></tr>
+        <tr><td>Do subcontractors meet equivalent security requirements?</td><td>Yes, for all suppliers</td><td>Only for Critical and High risk suppliers</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Three of the four had the same cause. The bank's policies are full of rules for its own suppliers ("third parties must notify ACME Bank within 24 hours"), and the AI read those as promises the bank makes to its customers.</p>
+
+    <div class="finding">
+      <p><b>Telling the AI wasn't enough.</b> I added a clear instruction explaining the difference and ran it again. The data-return answer came back wrong, marked ready, a second time.</p>
+      <p class="lesson"><i>So the check moved into code: any answer that leans on a rule ACME sets for its suppliers now goes to a person, whatever the AI says. An instruction is a request. A check in code is a rule.</i></p>
+    </div>
+
+    <p>I also made every "No" go to a person, since a wrong "No" tells a customer you don't do something you actually do, and stripped internal policy codes out of the answers the customer sees. On the third run, 27 answers were marked ready and 13 went to a person. Reading the 27 by hand found one that quoted a real number from the policy but attached it to the wrong severity, and one that said slightly more than the policy does. Neither can be caught by a check, because the numbers really are in the policy. That's why a person still reads every answer.</p>
+
+    <h2>How it fits together</h2>
+    <p>The same rule as my other projects: the AI can draft, but code decides what needs a person, and a person sends the answers.</p>
+    <figure class="diagram-fig">
+      <svg viewBox="0 0 700 690" role="img" aria-label="The AI drafts, code checks, a person sends" style="font-size:13px">
+  <defs>
+    <marker id="rag-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#B9CBBF"/>
+    </marker>
+  </defs>
+  <text x="120" y="32" font-size="15" font-weight="600" fill="#1C2B27">The AI drafts, code checks, a person sends</text>
+
+  <g fill="none" stroke="#B9CBBF" stroke-width="1.25">
+    <path d="M350 150V190" marker-end="url(#rag-arrow)"/>
+    <path d="M350 280V320" marker-end="url(#rag-arrow)"/>
+    <path d="M350 410V450" marker-end="url(#rag-arrow)"/>
+    <path d="M350 540V580" marker-end="url(#rag-arrow)"/>
+  </g>
+
+  <g>
+    <rect x="120" y="60" width="460" height="90" rx="8" fill="none" stroke="#B9CBBF" stroke-width="1.25"/>
+    <text x="144" y="90" font-weight="600" fill="#1C2B27">Customer questionnaire</text>
+    <text x="144" y="110" font-size="12" fill="#4A5D57">An Excel file, one question per row</text>
+    <text x="144" y="128" font-size="12" fill="#4A5D57">answers go back into the same file</text>
+  </g>
+
+  <g>
+    <rect x="120" y="190" width="460" height="90" rx="8" fill="none" stroke="#B9CBBF" stroke-width="1.25"/>
+    <text x="144" y="220" font-weight="600" fill="#1C2B27">Find the right policy sections</text>
+    <text x="144" y="240" font-size="12" fill="#4A5D57">15 policies split into 206 numbered sections</text>
+    <text x="144" y="258" font-size="12" fill="#4A5D57">matched by words (and meaning, if set up)</text>
+  </g>
+
+  <g>
+    <rect x="120" y="320" width="460" height="90" rx="8" fill="none" stroke="#B9CBBF" stroke-width="1.25"/>
+    <text x="144" y="350" font-weight="600" fill="#1C2B27">AI writes a draft</text>
+    <text x="144" y="370" font-size="12" fill="#4A5D57">Yes, No or Partial, plus a short explanation</text>
+    <text x="144" y="388" font-size="12" fill="#4A5D57">using only the sections it was given</text>
+  </g>
+
+  <g>
+    <rect x="120" y="450" width="460" height="90" rx="8" fill="#B8322C" fill-opacity="0.12" stroke="#B8322C" stroke-width="2"/>
+    <text x="144" y="480" font-weight="600" fill="#1C2B27">Checks, in code</text>
+    <text x="144" y="500" font-size="12" fill="#1C2B27">Made-up sources, made-up numbers, any No,</text>
+    <text x="144" y="518" font-size="12" fill="#1C2B27">supplier rules: sent to a person</text>
+  </g>
+
+  <g>
+    <rect x="120" y="580" width="460" height="90" rx="8" fill="none" stroke="#B9CBBF" stroke-width="1.25"/>
+    <text x="144" y="610" font-weight="600" fill="#1C2B27">A person reviews and sends</text>
+    <text x="144" y="630" font-size="12" fill="#4A5D57">Flagged rows highlighted in the file</text>
+    <text x="144" y="648" font-size="12" fill="#4A5D57">the AI never sends anything</text>
+  </g>
+</svg>
+      <figcaption>Tool architecture &middot; five steps, the checks highlighted</figcaption>
+    </figure>
+
+    <h2>Security and governance by design</h2>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Risk the tool introduces</th><th>Control</th><th>Enforced in</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>The AI makes up a policy reference</td><td>Any section it cites but was never shown is removed and the row is flagged</td><td>Code</td></tr>
+        <tr><td>The AI invents a number, like a 2-hour deadline</td><td>Every number in the answer must appear in the cited policy text</td><td>Code</td></tr>
+        <tr><td>A rule for suppliers is sent as a promise to a customer</td><td>Any answer citing a supplier rule goes to a person</td><td>Code</td></tr>
+        <tr><td>A wrong "No" loses the deal</td><td>Every "No" goes to a person</td><td>Code</td></tr>
+        <tr><td>The AI guesses when the policy is silent</td><td>"Insufficient information" with a holding answer, always flagged</td><td>Code</td></tr>
+        <tr><td>Policy text sent to an outside AI service</td><td>The default AI runs on the laptop. Free online options are for made-up data only</td><td>Design</td></tr>
+        <tr><td>Draft answers sent without a review</td><td>The tool never sends anything. Every file says it's a draft for the GRC team</td><td>Process</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Lessons from building and testing it</h2>
+    <ul class="plain">
+      <li><b>Check the answers by hand at least once.</b> All 60 automated tests passed before the first real run, and four answers were still wrong. The tests checked that the code worked. Only reading the answers against the policy showed whether the answers were true.</li>
+      <li><b>Small models misread who a rule applies to.</b> "Third parties must notify us within 24 hours" and "we notify customers within 24 hours" look almost the same to a 7B model. In GRC, they're opposite sides of a contract.</li>
+      <li><b>If it matters, put it in code.</b> The prompt instruction fixed some answers and not others. The check in code catches all of them, and costs a couple of extra reviews on answers that were already right.</li>
+      <li><b>A "No" deserves as much care as a "Yes".</b> A wrong "Yes" is a misrepresentation. A wrong "No" quietly loses business. Both go to a person now.</li>
+      <li><b>The goal is a shorter review, not no review.</b> 40 questions become 13 to check properly and 27 to skim. That's a real time saving, without pretending the AI is always right.</li>
+    </ul>
+
+    <h2>What's next</h2>
+    <ul class="plain">
+      <li>Try a larger free AI model on the same questions, to see whether the remaining mistakes come from the small model or from the design.</li>
+      <li>Save answers a reviewer has approved, and reuse them when the same question comes up again.</li>
+      <li>Accept Word and PDF questionnaires, not just Excel.</li>
+    </ul>
+
+    <p><a class="back-link" href="my-agents.html">&larr; Back to My Agents</a></p>
+  </main>
+
+  <footer class="site-foot">
+    <span>Australia</span>
+    <span><a href="index.html">Home</a></span>
+  </footer>
+</div>
+<script src="content.js"></script>
+<script src="common.js"></script>
+</body>
+</html>
